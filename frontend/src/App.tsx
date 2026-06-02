@@ -1,6 +1,7 @@
 import { useState } from "react";
 import axios from "axios";
 
+const baseURL = import.meta.env.VITE_BASE_URL;
 interface Message {
     role: string;
     content: string;
@@ -21,7 +22,7 @@ function App() {
         setMessages(updatedMessages);
 
         try {
-            const response = await axios.post("http://localhost:5000/chat", {
+            const response = await axios.post(`${baseURL}/chat`, {
                 messages: updatedMessages,
             });
 
